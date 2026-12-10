@@ -4,8 +4,16 @@ import requests
 import os
 from dotenv import load_dotenv
 
-load_dotenv()
-api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
+# Get API key
+try:
+    api_key = st.secrets["OPENROUTER_API_KEY"]
+except (KeyError, FileNotFoundError):
+    api_key = os.getenv("OPENROUTER_API_KEY")
+
+if not api_key:
+    st.error("OpenRouter API key is missing!")
+    st.stop()
+    
 
 if not api_key:
     try:
