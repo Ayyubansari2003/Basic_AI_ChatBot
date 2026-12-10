@@ -196,4 +196,3 @@ if user_input:
                             f"OpenRouter request failed with status {response.status_code}. "
                             "Please try again."
                         )
-            
